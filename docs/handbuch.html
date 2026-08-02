@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Planner – Benutzerhandbuch</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9C%88%EF%B8%8F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f7f6; --bg-elevated:#ffffff; --card:#ffffff; --card-border:#e5e3e0;
+    --text:#2c2c2c; --text-soft:#5e5c5a; --text-faint:#8f8b86;
+    --primary:#E95420; --primary-dark:#C34113; --primary-soft:#fdeee6;
+    --accent:#77216F; --accent-soft:#f6ebf4;
+    --warn-soft:#fdf3df; --success:#0E8420; --success-soft:#e5f4e7;
+    --radius:12px; --radius-lg:16px;
+    --shadow:0 8px 22px rgba(44,0,30,.08);
+    --sidebar-bg:#2C001E; --sidebar-text:#f2e7ee; --sidebar-text-faint:#c9a8bd;
+    --font:'Ubuntu', system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#201b28; --bg-elevated:#2c2530; --card:#2c2530; --card-border:#443a49;
+      --text:#f3f0f2; --text-soft:#cabdc6; --text-faint:#948a91;
+      --primary:#FF8A5C; --primary-dark:#E95420; --primary-soft:#4a2c22;
+      --accent:#C87DBE; --accent-soft:#3a2438;
+      --warn-soft:#4a3a1c; --success-soft:#1e3a22;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#201b28; --bg-elevated:#2c2530; --card:#2c2530; --card-border:#443a49;
+    --text:#f3f0f2; --text-soft:#cabdc6; --text-faint:#948a91;
+    --primary:#FF8A5C; --primary-dark:#E95420; --primary-soft:#4a2c22;
+    --accent:#C87DBE; --accent-soft:#3a2438;
+    --warn-soft:#4a3a1c; --success-soft:#1e3a22;
+    --shadow:0 8px 22px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f7f6; --bg-elevated:#ffffff; --card:#ffffff; --card-border:#e5e3e0;
+    --text:#2c2c2c; --text-soft:#5e5c5a; --text-faint:#8f8b86;
+    --primary:#E95420; --primary-dark:#C34113; --primary-soft:#fdeee6;
+    --accent:#77216F; --accent-soft:#f6ebf4;
+    --warn-soft:#fdf3df; --success:#0E8420; --success-soft:#e5f4e7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:var(--font); background:var(--bg); color:var(--text);
+    line-height:1.6;
+  }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 20px 80px; }
+  header.hero{
+    background:var(--sidebar-bg); color:var(--sidebar-text); padding:48px 20px 40px;
+    margin-bottom:36px;
+  }
+  header.hero .inner{ max-width:880px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; margin-bottom:18px; }
+  header.hero h1{ margin:0 0 8px; font-size:clamp(28px,4vw,40px); }
+  header.hero p{ margin:0; color:var(--sidebar-text-faint); font-size:16px; max-width:60ch; }
+  nav.toc{
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg);
+    padding:20px 24px; margin-bottom:36px; box-shadow:var(--shadow);
+  }
+  nav.toc h2{ margin:0 0 12px; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
+  nav.toc ol{ margin:0; padding-left:0; list-style:none; columns:2; gap:8px 24px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{ color:var(--primary-dark); text-decoration:none; font-weight:500; }
+  nav.toc a:hover{ text-decoration:underline; }
+  section{ margin-bottom:44px; scroll-margin-top:20px; }
+  .section-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg);
+    padding:26px 28px; box-shadow:var(--shadow);
+  }
+  h2.section-title{
+    display:flex; align-items:center; gap:12px; font-size:22px; margin:0 0 4px;
+  }
+  h2.section-title .icon{ font-size:26px; }
+  .subtitle{ color:var(--text-faint); margin:0 0 18px; font-size:14.5px; }
+  h3{ font-size:16px; margin:22px 0 8px; }
+  p{ margin:0 0 12px; color:var(--text-soft); }
+  ul, ol{ margin:0 0 14px; padding-left:22px; color:var(--text-soft); }
+  li{ margin-bottom:6px; }
+  .fields-table{ width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:14px; }
+  .fields-table th, .fields-table td{
+    text-align:left; padding:8px 10px; border-bottom:1px solid var(--card-border);
+  }
+  .fields-table th{ color:var(--text-faint); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.03em; }
+  .callout{
+    background:var(--primary-soft); border-radius:var(--radius); padding:14px 18px;
+    margin:14px 0; font-size:14px; border-left:3px solid var(--primary);
+  }
+  .callout.warn{ background:var(--warn-soft); border-left-color:#efb73e; }
+  .callout.privacy{ background:var(--success-soft); border-left-color:var(--success); }
+  .callout strong{ color:var(--text); }
+  code, kbd{
+    background:var(--bg); border:1px solid var(--card-border); border-radius:5px;
+    padding:1px 6px; font-size:13px; font-family:ui-monospace,Consolas,monospace;
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); color:var(--accent);
+    border-radius:999px; padding:4px 12px; font-size:12.5px; font-weight:600; margin:2px 4px 2px 0;
+  }
+  .step-list{ counter-reset:step; list-style:none; padding-left:0; }
+  .step-list li{
+    counter-increment:step; position:relative; padding-left:36px; margin-bottom:12px;
+  }
+  .step-list li::before{
+    content:counter(step); position:absolute; left:0; top:0; width:24px; height:24px;
+    background:var(--primary); color:#fff; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-size:12.5px; font-weight:700;
+  }
+  footer{ text-align:center; color:var(--text-faint); font-size:13px; padding:20px 0 40px; }
+  a{ color:var(--primary-dark); }
+  @media (max-width:600px){ nav.toc ol{ columns:1; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <div class="brand"><span>✈️</span> Travel Planner</div>
+    <h1>Benutzerhandbuch</h1>
+    <p>Diese Anleitung erklärt Schritt für Schritt, wie du mit dem Travel Planner deine Reisen planst –
+    von der ersten Reise bis zum fertigen PDF-Reisedokument.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h2>Inhalt</h2>
+    <ol>
+      <li><a href="#erste-schritte">1. Erste Schritte</a></li>
+      <li><a href="#reisen">2. Reisen verwalten</a></li>
+      <li><a href="#uebersicht">3. Übersicht</a></li>
+      <li><a href="#budget">4. Budgetplaner</a></li>
+      <li><a href="#itinerary">5. Tagesprogramm</a></li>
+      <li><a href="#ziele">6. Ziele</a></li>
+      <li><a href="#hotels">7. Hotels</a></li>
+      <li><a href="#transport">8. Transportmittel</a></li>
+      <li><a href="#packliste">9. Packliste</a></li>
+      <li><a href="#dokumente">10. Wichtige Dokumente</a></li>
+      <li><a href="#karte">11. Interaktive Karte</a></li>
+      <li><a href="#notizen">12. Notizen</a></li>
+      <li><a href="#pdf">13. PDF-Export</a></li>
+      <li><a href="#tipps">14. Allgemeine Tipps</a></li>
+      <li><a href="#daten">15. Datenschutz &amp; Speicherung</a></li>
+    </ol>
+  </nav>
+
+  <section id="erste-schritte">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🚀</span>1. Erste Schritte</h2>
+      <p class="subtitle">Die App öffnen und loslegen.</p>
+      <ol class="step-list">
+        <li>Öffne die Datei <code>index.html</code> im Browser (Doppelklick genügt).</li>
+        <li>Falls du noch keine Reise hast, erscheint der Startbildschirm „No trips yet“ –
+          klicke auf <strong>„+ Create a Trip“</strong>.</li>
+        <li>Fülle im erscheinenden Fenster die Eckdaten deiner Reise aus (siehe Kapitel
+          <a href="#reisen">Reisen verwalten</a>) und klicke auf <strong>„Create Trip“</strong>.</li>
+        <li>Über die Navigation links kannst du nun zwischen den einzelnen Bereichen
+          (Budget, Tagesprogramm, Hotels, …) wechseln.</li>
+      </ol>
+      <div class="callout">
+        💾 Es gibt keinen „Speichern“-Knopf – jede Eingabe wird automatisch gespeichert.
+        Unten links siehst du den Hinweis <em>„All changes saved“</em>, sobald alles gesichert ist.
+      </div>
+    </div>
+  </section>
+
+  <section id="reisen">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🧳</span>2. Reisen verwalten</h2>
+      <p class="subtitle">Mehrere Reisen anlegen, bearbeiten, löschen und wechseln.</p>
+
+      <h3>Neue Reise anlegen</h3>
+      <p>Klicke auf <strong>„+ New Trip“</strong> (in der Seitenleiste, auf der Übersichtsseite
+        oder im Startbildschirm) und fülle das Formular aus:</p>
+      <table class="fields-table">
+        <tr><th>Feld</th><th>Beschreibung</th></tr>
+        <tr><td>Trip Name</td><td>Name der Reise (Pflichtfeld)</td></tr>
+        <tr><td>Currency</td><td>Standardwährung der Reise</td></tr>
+        <tr><td>Destination Country</td><td>Zielland</td></tr>
+        <tr><td>Travelers</td><td>Anzahl Reisende</td></tr>
+        <tr><td>Cities</td><td>Besuchte Städte (freier Text)</td></tr>
+        <tr><td>Start-/Enddatum</td><td>Reisezeitraum</td></tr>
+        <tr><td>Traveler Name</td><td>Erscheint auf dem Deckblatt des PDF-Exports</td></tr>
+        <tr><td>Notes</td><td>Allgemeine Notizen zur Reise (auf der Übersichtsseite sichtbar)</td></tr>
+      </table>
+
+      <h3>Reise wechseln</h3>
+      <p>Nutze das Dropdown-Menü <strong>„Current Trip“</strong> oben in der Seitenleiste,
+        oder klicke auf der Übersichtsseite unter „All Trips“ auf eine Reisekarte.</p>
+
+      <h3>Reise bearbeiten oder löschen</h3>
+      <p>Auf der Übersichtsseite stehen die Knöpfe <strong>„✎ Edit Trip“</strong> und
+        <strong>„🗑 Delete Trip“</strong> zur Verfügung. Alternativ kannst du eine Reise auch direkt
+        über das 🗑-Symbol auf ihrer Karte in „All Trips“ löschen.</p>
+      <div class="callout warn">
+        ⚠️ Das Löschen einer Reise entfernt <strong>alle</strong> zugehörigen Daten
+        (Budget, Tagesprogramm, Hotels usw.) unwiderruflich. Es gibt keine Undo-Funktion.
+      </div>
+    </div>
+  </section>
+
+  <section id="uebersicht">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🏠</span>3. Übersicht</h2>
+      <p class="subtitle">Dein Dashboard für die aktuell ausgewählte Reise.</p>
+      <p>Zeigt auf einen Blick: Reisedauer, Anzahl Reisende, ausgegebenes vs. geplantes Budget
+        sowie die Anzahl an Zielen, Hotels und Transportmitteln. Darunter findest du deine
+        Reisenotizen und die Liste aller angelegten Reisen.</p>
+    </div>
+  </section>
+
+  <section id="budget">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">💰</span>4. Budgetplaner</h2>
+      <p class="subtitle">Behalte deine Ausgaben im Blick.</p>
+      <ol class="step-list">
+        <li>Trage oben dein <strong>Gesamtbudget</strong> und die <strong>Währung</strong> ein.</li>
+        <li>Klicke unter „Expenses“ auf <strong>„+ Add Expense“</strong>, um eine Ausgabe hinzuzufügen.</li>
+        <li>Fülle Titel, Betrag, Kategorie (Flights, Hotels, Food, Transportation, Shopping,
+          Activities, Emergency Fund, Other) und optionale Notizen aus.</li>
+      </ol>
+      <p>Ein Fortschrittsbalken zeigt den prozentualen Budgetverbrauch, das Feld
+        <strong>„Remaining“</strong> färbt sich rot, sobald du dein Budget überschreitest.
+        Die Kachel „By Category“ zeigt, wie viel du je Kategorie ausgegeben hast.</p>
+      <p>Ausgaben lassen sich per Ziehpunkt <code>⠿</code> per Drag &amp; Drop neu anordnen,
+        über <code>⧉</code> duplizieren und über <code>🗑</code> löschen.</p>
+    </div>
+  </section>
+
+  <section id="itinerary">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🗓️</span>5. Tagesprogramm</h2>
+      <p class="subtitle">Plane jeden Reisetag stundengenau.</p>
+      <ol class="step-list">
+        <li>Klicke auf <strong>„+ Add Day“</strong>, um einen neuen Tag hinzuzufügen.</li>
+        <li>Vergib optional ein Datum für den Tag.</li>
+        <li>Klicke innerhalb des Tages auf <strong>„+ Add Activity“</strong>, um eine Aktivität
+          hinzuzufügen: Uhrzeit, Ziel, Adresse, Transportmittel, Beschreibung, geschätzte Kosten
+          und Notizen.</li>
+      </ol>
+      <p>Jede Aktivität erscheint als Punkt auf einem Zeitstrahl mit einem Symbol passend zum
+        gewählten Transportmittel (✈️ Flug, 🚄 Zug, 🚌 Bus, 🚕 Taxi, 🚗 Mietwagen, ⛴️ Fähre).
+        Tage und Aktivitäten lassen sich einzeln per Drag &amp; Drop verschieben, duplizieren
+        (<code>⧉</code>) und löschen (<code>🗑</code>). Die geschätzten Kosten eines Tages werden
+        automatisch aufsummiert und im Tageskopf angezeigt.</p>
+      <div class="callout">💡 Tipp: Jedes Feld speichert automatisch bei jedem Tastendruck – ein separates Speichern ist nicht nötig.</div>
+    </div>
+  </section>
+
+  <section id="ziele">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📍</span>6. Ziele</h2>
+      <p class="subtitle">Alle Orte, die du besuchen möchtest.</p>
+      <p>Klicke auf <strong>„+ Add Destination“</strong> und trage Name, Stadt, Land, Besuchsdatum,
+        Ankunfts-/Abreisezeit, Adresse, einen optionalen Google-Maps-Link sowie Notizen ein
+        (z. B. Ticketpreise oder Öffnungszeiten). Ziele erscheinen automatisch auf der
+        <a href="#karte">Karte</a> und im <a href="#pdf">PDF-Export</a>.</p>
+    </div>
+  </section>
+
+  <section id="hotels">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🏨</span>7. Hotels</h2>
+      <p class="subtitle">Unterkünfte und Buchungsdetails.</p>
+      <p>Erfasse pro Hotel: Name, Stadt, Adresse, Preis, Check-in-/Check-out-Datum,
+        Buchungsnummer, Webseite, Telefonnummer und Notizen (z. B. Zimmertyp,
+        ob Frühstück inklusive ist). Auch Hotels erscheinen auf der Karte und im PDF-Export
+        als übersichtliche Buchungskarte inklusive berechneter Anzahl Übernachtungen.</p>
+    </div>
+  </section>
+
+  <section id="transport">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🚕</span>8. Transportmittel</h2>
+      <p class="subtitle">Flüge, Züge, Taxis und mehr.</p>
+      <p>Für jeden Eintrag: Typ (Flight, Train, Bus, Taxi, Rental Car, Ferry, Other),
+        Anbieter, Datum, Uhrzeit, Abfahrts-/Ankunftsort, Bestätigungsnummer, Preis und Notizen
+        (z. B. Sitzplatznummer, Terminal).</p>
+    </div>
+  </section>
+
+  <section id="packliste">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🎒</span>9. Packliste</h2>
+      <p class="subtitle">Nichts mehr vergessen.</p>
+      <p>Standardmäßig sind bereits die Kategorien <span class="chip">👕 Clothes</span>
+        <span class="chip">🔌 Electronics</span> <span class="chip">📄 Documents</span>
+        <span class="chip">💊 Medicine</span> <span class="chip">🧴 Toiletries</span>
+        <span class="chip">🎒 Other</span> angelegt.</p>
+      <ol class="step-list">
+        <li>Über <strong>„+ Add Category“</strong> kannst du weitere Kategorien anlegen (Name wird
+          über ein kleines Eingabefenster abgefragt).</li>
+        <li>Tippe in das Feld <em>„Add an item and press Enter…“</em> einen Gegenstand und
+          bestätige mit <kbd>Enter</kbd> oder dem Knopf <strong>„Add“</strong>.</li>
+        <li>Hake gepackte Gegenstände über die Checkbox ab.</li>
+      </ol>
+      <p>Ein Fortschrittsbalken oben zeigt den Gesamtfortschritt, jede Kategorie zeigt zusätzlich
+        einen eigenen Zähler (z. B. „3/7“). Gegenstände lassen sich über <code>✕</code> löschen,
+        ganze Kategorien über das 🗑-Symbol im Kategorie-Kopf.</p>
+    </div>
+  </section>
+
+  <section id="dokumente">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🛂</span>10. Wichtige Dokumente</h2>
+      <p class="subtitle">Kritische Reiseinformationen an einem sicheren Ort.</p>
+      <p>Hier trägst du Reisepassnummer, Visa-Angaben, Versicherungsnummer, Notfallkontakt,
+        Botschaftskontakt und alle Buchungsreferenzen ein. Es handelt sich um ein einzelnes
+        Formular pro Reise (keine Liste) – jedes Feld speichert automatisch beim Tippen.</p>
+      <div class="callout privacy">
+        🔒 <strong>Datenschutzhinweis:</strong> Diese Angaben verlassen deinen Browser nicht –
+        sie werden ausschließlich lokal gespeichert (siehe <a href="#daten">Kapitel 15</a>).
+      </div>
+    </div>
+  </section>
+
+  <section id="karte">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🗺️</span>11. Interaktive Karte</h2>
+      <p class="subtitle">Alle Ziele und Hotels auf einer Karte.</p>
+      <p>Die Karte zeigt automatisch alle Ziele und Hotels an, für die bereits Koordinaten
+        vorliegen. Klicke auf <strong>„📡 Locate All“</strong>, damit die App über den
+        Kartendienst <em>OpenStreetMap Nominatim</em> automatisch Koordinaten anhand von Name,
+        Stadt und Land ermittelt. Das kann bei vielen Einträgen einen Moment dauern, da aus
+        Rücksicht auf den Dienst nur etwa eine Anfrage pro Sekunde gestellt wird.</p>
+      <p>Jeder Marker zeigt beim Anklicken einen Namen sowie einen Link
+        <strong>„Get Directions →“</strong>, der Google-Maps-Routen in einem neuen Tab öffnet.
+        Unterhalb der Karte listen zwei Spalten alle Ziele und Hotels mit direktem
+        Wegbeschreibungs-Link auf.</p>
+      <div class="callout warn">
+        🌐 Für die Kartenfunktion wird eine Internetverbindung benötigt (Kartenkacheln +
+        Geocoding). Wenn du die App direkt als Datei öffnest (<code>file://</code>), kann es sein,
+        dass dein Browser die dafür nötigen Netzwerk-Anfragen blockiert – starte die App in
+        diesem Fall über einen lokalen Server (siehe README).
+      </div>
+    </div>
+  </section>
+
+  <section id="notizen">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📝</span>12. Notizen</h2>
+      <p class="subtitle">Platz für alles, was sonst nirgends hinpasst.</p>
+      <p>Ein freies Textfeld für Restaurantempfehlungen, nützliche Redewendungen, lokale
+        Gepflogenheiten, Packerinnerungen, Geschenkideen und mehr. Eine Wortzählung wird
+        live unter dem Textfeld angezeigt. Diese Notizen erscheinen – falls vorhanden –
+        auch als eigene Seite im PDF-Export.</p>
+    </div>
+  </section>
+
+  <section id="pdf">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">📄</span>13. PDF-Export</h2>
+      <p class="subtitle">Ein druckfertiges Reisedokument in Sekunden.</p>
+      <p>Gehe zu <strong>„Export PDF“</strong> und klicke auf <strong>„⬇ Download PDF“</strong>.
+        Die App erstellt automatisch ein vollständiges, mehrseitiges PDF mit:</p>
+      <ul>
+        <li>Deckblatt mit Reisename, Zielland/Städten, Reisedaten und Anzahl Reisender</li>
+        <li>automatisch erzeugtem Inhaltsverzeichnis mit Seitenzahlen</li>
+        <li>Zusammenfassung (Dauer, Reisende, Budget, Ziele)</li>
+        <li>Tagesprogramm als Tabelle je Tag</li>
+        <li>Hotelübersicht im Buchungsbestätigungs-Stil</li>
+        <li>Budgettabelle mit Gesamt- und Restbudget</li>
+        <li>Ziele- und Transporttabellen</li>
+        <li>abhakbare Packliste</li>
+        <li>Notizen</li>
+      </ul>
+      <p>Nur Abschnitte mit tatsächlich vorhandenen Daten werden ins PDF aufgenommen.
+        Die Datei wird direkt im Browser heruntergeladen, z. B. als
+        <code>meine_reise_itinerary.pdf</code>.</p>
+    </div>
+  </section>
+
+  <section id="tipps">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">✨</span>14. Allgemeine Tipps</h2>
+      <ul>
+        <li><strong>Automatisches Speichern:</strong> Jede Änderung wird sofort gespeichert –
+          der Hinweis unten links in der Seitenleiste zeigt „Saving…“ bzw. „All changes saved“.</li>
+        <li><strong>Drag &amp; Drop:</strong> In allen Listen (Ausgaben, Tage, Aktivitäten, Ziele,
+          Hotels, Transport) kannst du Einträge über das Symbol <code>⠿</code> per Ziehen neu
+          sortieren.</li>
+        <li><strong>Duplizieren:</strong> Das Symbol <code>⧉</code> erstellt eine Kopie eines
+          Eintrags – praktisch für ähnliche Aktivitäten oder wiederkehrende Ausgaben.</li>
+        <li><strong>Löschen mit Sicherheitsabfrage:</strong> Vor jedem Löschen erscheint eine
+          Bestätigung, da es keine Undo-Funktion gibt.</li>
+        <li><strong>Dunkelmodus:</strong> Über den Knopf <strong>„🌙 Dark Mode“</strong> /
+          <strong>„☀️ Light Mode“</strong> unten in der Seitenleiste umschaltbar; die Wahl wird
+          gespeichert.</li>
+        <li><strong>Mobile Ansicht:</strong> Auf schmalen Bildschirmen lässt sich die
+          Seitenleiste über das ☰-Symbol ein- und ausblenden.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="daten">
+    <div class="section-card">
+      <h2 class="section-title"><span class="icon">🔒</span>15. Datenschutz &amp; Speicherung</h2>
+      <p>Der Travel Planner läuft vollständig lokal in deinem Browser. Alle Reisedaten werden im
+        sogenannten <em>localStorage</em> deines Browsers gespeichert – es gibt <strong>keinen
+        Server</strong>, kein Benutzerkonto und keine Cloud-Synchronisierung.</p>
+      <ul>
+        <li>Deine Daten sind an diesen Browser auf diesem Gerät gebunden. In einem anderen
+          Browser oder auf einem anderen Gerät siehst du eine leere App.</li>
+        <li>Ein privates Fenster / Inkognito-Modus zeigt ebenfalls keine gespeicherten Reisen.</li>
+        <li>Wenn du den Browser-Verlauf, Cache oder „Website-Daten“ löschst, werden auch alle
+          Reisen unwiderruflich gelöscht.</li>
+        <li>Der einzige Weg, eine Reise „mitzunehmen“ oder zu sichern, ist aktuell der
+          <a href="#pdf">PDF-Export</a> – ein Rohdaten-Export/Import ist derzeit nicht vorgesehen.</li>
+        <li>Netzwerkzugriffe finden nur für die <a href="#karte">Karte</a> statt (Kartenkacheln
+          und Adress-Geocoding über OpenStreetMap) – alle übrigen Angaben, inklusive der
+          <a href="#dokumente">wichtigen Dokumente</a>, verlassen deinen Rechner nicht.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Travel Planner – Benutzerhandbuch · Öffne diese Datei jederzeit erneut über <code>docs/handbuch.html</code></footer>
+</div>
+</body>
+</html>
